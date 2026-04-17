@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="luh.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+   <h1>Club List!</h1>
+   <h2>By RM Jann Albee</h2>
+   <br>
+   <li><a href="Q3_2GStrontiumRamos.html">Back to the form</a></li>
+    <br>
+    <label for="Clubs">Select A Club</label>
+    <select name="clubs" id="clubs" onchange="chooseClub()">
+        <option selected disabled>-- select a club --</option>
+        <option value="All">All</option>
+        <option value="SCA">SCA</option>
+        <option value="Sapienara">Sapienara</option>
+        <option value="Animo Chess Club">Animo Chess Club</option>
+        <option value="AstroSoc">AstroSoc</option>
+        <option value="Bake Club">Bake Club</option>
+        <option value="XYZ">XYZ</option>
+        <option value="Himig">Himig Agham</option>
+    </select>
+
+    <p>TOTAL SIGN UPS: </p><h1 id="number">0</h1>
+
+    <table border="1" style="border-collapse: collapse;" id="myTable">
+        <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Number</th>
+            <th>Grade</th>
+            <th>Club</th>
+        </tr>
+    </table>
+</body>
+</html>
+
+<script src="information.js"></script>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="pluh.css">
+    <h1> Choose your Preferred Team Today. </h1>
+</head>
+<body>
+    <form method="post">
+    <fieldset>
+        <legend> Details About You </legend>
+        <label for="sID">Contestant ID</label><br>
+        <input type="number" id="fname" name="fname" required="true"><br>
+        
+        <label for="FullN">Full Name:</label><br>
+        <input type="text" id="lname" name="lname" required="true" minlength="2"><br>
+
+        <label for="bday">Birthday:</label><br>
+        <input type="date" id="bday" name="bday" required="true"><br>
+
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required="true"><br><br>
+    </fieldset>
+    
+    <fieldset>
+        <legend> More Details </legend>
+
+        <label for="MobNum">Mobile Number:</label><br>
+        <input type="tel" id="MobNum" name="MobNum" required="true"><br>
+
+        <label for="Grade">Grade Level:</label><br>
+
+        <select id="Grade" name="Grade" required="true">
+            <option selected disabled>Grade Level</option>
+            <option value="7">Grade 7</option>
+            <option value="8">Grade 8</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+        </select><br>
+
+        <label for="Team">Preferred Team:</label><br>
+        <select id="club" name="Clubs" required="true">
+            <option selected disabled>Example Club</option>
+            <option value="SCA">SCA</option>
+            <option value="Sapienara">Sapienara</option>
+            <option value="Animo Chess Club">Animo Chess Club</option>
+            <option value="AstroSoc">AstroSoc</option>
+            <option value="Bake Club">Bake Club</option>
+            <option value="XYZ">XYZ</option>
+            <option value="Himig">Himig Agham</option>
+        </select><br>
+
+        <label for="Why">Why did you pick this Team?</label><br>
+        <input type="text" id="Why" name="Why" required="true" minlength="10" maxlength="200"><br>
+    </fieldset>
+        <input type="button" value="Submit" onclick="showAlert()"> <input type="reset" value="Reset" onclick="alert('Successfully Reseted the Form!')"> <input type="button" value="View Submissions" onclick="getout()">
+    </form>
+</body>
+</html>
+
+<script src="information.js"></script>

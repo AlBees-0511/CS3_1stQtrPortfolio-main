@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+    <html>
+      <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      </head>
+    <header>
+        <h1>Flip a lever:</h1>
+        <link rel="stylesheet" href="Dungeon.css">
+    </header>
+    <body>
+        <div class="container">
+
+  <div class="lever-box">
+    <img id="lever1" src="lever_closed.webp" width="100">
+    <br>
+    <button class="wow" onclick="toggleLever('lever1', 1)">Toggle</button>
+  </div>
+  <div class="lever-box">
+    <img id="lever2" src="lever_closed.webp" width="100">
+    <br>
+    <button class="wow" onclick="toggleLever('lever2', 2)">Toggle</button>
+  </div>
+  <div class="lever-box">
+    <img id="lever3" src="lever_closed.webp" width="100">
+    <br>
+    <button class="wow" onclick="toggleLever('lever3', 3)">Toggle</button>
+  </div>
+  <div class="lever-box">
+    <img id="lever4" src="lever_closed.webp" width="100">
+    <br>
+    <button class="wow" onclick="toggleLever('lever4', 4)">Toggle</button>
+  </div>
+        <button class="hay" type="button" onclick="check()">Submit</button>
+       <button class="hay" type="button" onclick="Getout()">Go Back?</button>
+       <br>
+       <button class="hay" type="button" onclick="GoHome()">Go back to Main Menu?</button>
+       <div id="popup" class="popup hidden">
+  <div class="popup-box">
+    <p id="popupText"></p>
+    <button class="hay" onclick="closePopup()">Continue</button>
+  </div>
+</div>
+<div id="notePopup" class="popup hidden">
+  <div class="note-box">
+    <p id="noteText"></p>
+    <button class="hay" onclick="closeNote()">Take Note</button>
+  </div>
+</div>
+  <div id="timer" style="font-size:2em; font-family:monospace;">00:00.000</div>
+    </body>
+    <footer>
+
+    </footer>
+    </html>
+
+    <script>
+        function toggleLever(leverId, leverNumber) {
+            const lever = document.getElementById(leverId);
+
+            if (lever.src.includes("lever_closed.webp")) {
+                lever.src = "lever_open.webp";
+                window["lev" + leverNumber] = true;
+            } else {
+                lever.src = "lever_closed.webp";
+                window["lev" + leverNumber] = false;
+            }
+        }
+    function check() {
+            if (
+                lev1 === true &&
+                lev3 === true &&
+                lev2 === false &&
+                lev4 === false
+            ) {
+                alert("A wall suddenly opens, revealing a passageway ahead.");
+                window.location.href = "Stg6.html";
+            }
+}
+        function Getout()
+        {
+            window.location.href = "Stg3.html"
+        }
+        function GoHome()
+        {
+            window.location.href = "../Start/mainPROJECT.html"
+        }
+    </script>
+    <script src="time.js"></script>
