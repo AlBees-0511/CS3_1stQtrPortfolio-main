@@ -1,13 +1,118 @@
 <!DOCTYPE html>
-    <html>
-    <header>
-    </header>
-    <body>
-        <p>RAMOS, Jann Albee M.</p>
-        <p>I am the coder and the designer for this project, I usually like juicy fruits and the sweet sweet taste of revenge >:)</p>
-        <p>PEREZ, Jose Angelo</p>
-    </body>
-    <footer>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Adventures Log Book</title>
+    <link rel="stylesheet" href="costume.css">
+    <link rel="stylesheet" href="Dungeon.css">
+    <link rel="icon" type="image/png" href="book.png?v=101">
+    
+    <style>
+        body {
+            background-color: #fdf5e6;
+            color: #4a3728;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .full-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-box {
+            background: #fff9f0;
+            padding: 30px;
+            border: 1px solid #d2b48c;
+            border-radius: 15px 50px 30px 5px/50px 30px 5px 15px;
+            text-align: center;
+        }
+        .book {
+            background: #fff9f0;
+            margin-top: 50px;
+            padding: 40px;
+            max-width: 600px;
+            border: 1px solid #d2b48c;
+            border-radius: 10px 40px 10px 40px;
+            text-align: center;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+        }
+        .hay {
+            background-color: #4a3728;
+            color: #fdf5e6;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .locked-link {
+            pointer-events: none;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        h2 { border-bottom: 1px dashed #d2b48c; padding-bottom: 10px; }
+    </style>
+</head>
+<body>
 
-    </footer>
-    </html>
+    <div id="loginOverlay" class="full-overlay">
+        <div class="login-box">
+            <h1 id="loginTitle">Explorer Registration</h1>
+            <form id="loginForm">
+                <input type="text" id="user" placeholder="Username" required>
+                <input type="password" id="pass" placeholder="Password" required>
+                <button type="submit" class="hay">Enter</button>
+            </form>
+            <p id="err" style="color:red;"></p>
+        </div>
+    </div>
+
+    <header style="width: 100%; padding: 20px;">
+        <span style="font-size:30px;cursor:pointer" onclick="openNav()">☰</span>
+    </header>
+
+    <div class="book">
+        <h1>About the Explorers</h1>
+        
+        <div class="profile">
+            <h2>RAMOS, Jann Albee M.</h2>
+            <p><em>"Idk what to say uh, Hi I am coder and designer. Bye :D"</em></p>
+            <p><em>Roles: Designer; Coder; JavaScripter;</em></p>
+        </div>
+
+        <div class="profile" style="margin-top: 25px;">
+            <h2>PEREZ, Jose Angelo</h2> 
+            <p><em>"I made the design and made it cool looking!!!1!"</em></p>
+            <p><em>Roles: Designer; Coder;</em></p>
+        </div>
+    </div>
+
+    <div id="woah" class="ah">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <a href="mainPROJECT.html">Home</a>
+        <a href="Gameitout.html" id="game1-link">Game 1</a>
+        <a href="Stg5.html">Game 2</a>
+        <a href="AboutME.html">About Us</a>
+        <a href="RecLead.html" id="lead-link">Leaderboard</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+
+    <script src="start.js"></script>
+    <script>
+        function openNav() { document.getElementById("woah").style.width = "250px"; }
+        function closeNav() { document.getElementById("woah").style.width = "0"; }
+    </script>
+</body>
+</html>

@@ -1,87 +1,102 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Add N Rows from Objects</title>
-  <style>
-    table, th, td {
-      border: 1px solid black;
-      border-collapse: collapse;
-      padding: 6px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometric Sequence & Series Mastery</title>
+    <style>
+        :root { --primary: #4a90e2; --secondary: #f39c12; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: #333; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .container { max-width: 800px; width: 100%; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h1 { color: var(--primary); text-align: center; }
+        .formula-box { background: #eef2f3; padding: 15px; border-radius: 8px; margin-bottom: 25px; border-left: 5px solid var(--primary); }
+        .game-card { border: 2px dashed var(--secondary); padding: 20px; border-radius: 12px; text-align: center; }
+        .input-group { margin-top: 15px; }
+        input { padding: 10px; border: 2px solid #ddd; border-radius: 5px; width: 150px; font-size: 1.1rem; }
+        button { padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { opacity: 0.9; }
+        #feedback { margin-top: 15px; font-weight: bold; min-height: 24px; }
+        .correct { color: #27ae60; }
+        .wrong { color: #e74c3c; }
+        .stats { margin-top: 20px; display: flex; justify-content: space-around; font-size: 0.9rem; color: #666; }
+    </style>
 </head>
 <body>
 
-<h2>Dynamic Table from Object Data</h2>
+<div class="container">
+    <h1>📐 Geometric Mastery Lab</h1>
+    
+    <div class="formula-box">
+        <h3>Quick Cheat Sheet</h3>
+        <p><strong>Nth Term:</strong> a<sub>n</sub> = a<sub>1</sub> · r<sup>n-1</sup></p>
+        <p><strong>Sum (Finite):</strong> S<sub>n</sub> = a<sub>1</sub>(1 - r<sup>n</sup>) / (1 - r)</p>
+    </div>
 
-<table id="myTable">
-  <tr>
-    <th>Name</th>
-    <th>Age</th>
-    <th>Email</th>
-    <th>City</th>
-    <th>Country</th>
-    <th>Phone</th>
-    <th>Occupation</th>
-    <th>Status</th>
-  </tr>
-</table>
+    <div class="game-card">
+        <h3>Current Challenge</h3>
+        <div id="question">Loading first challenge...</div>
+        
+        <div class="input-group">
+            <input type="number" id="user-answer" placeholder="Enter answer...">
+            <button onclick="checkAnswer()">Submit</button>
+            <button onclick="newProblem()" style="background: #95a5a6;">Skip</button>
+        </div>
+        <div id="feedback"></div>
+    </div>
 
-<br>
-<button onclick="addRows()">Add Rows</button>
+    <div class="stats">
+        <div>Solved: <span id="score">0</span></div>
+        <div>Total Attempts: <span id="attempts">0</span></div>
+    </div>
+</div>
 
 <script>
-function addRows() {
-  const table = document.getElementById("myTable");
+    let currentAnswer = 0;
+    let score = 0;
+    let attempts = 0;
 
-  // Example dataset: Each object = 1 row
-  const data = [
-    {
-      name: "Alice Johnson",
-      age: 25,
-      email: "alice@example.com",
-      city: "New York",
-      country: "USA",
-      phone: "555-1234",
-      occupation: "Engineer",
-      status: "Active"
-    },
-    {
-      name: "Bob Smith",
-      age: 30,
-      email: "bob@example.com",
-      city: "London",
-      country: "UK",
-      phone: "555-5678",
-      occupation: "Designer",
-      status: "Inactive"
-    },
-    {
-      name: "Charlie Brown",
-      age: 28,
-      email: "charlie@example.com",
-      city: "Sydney",
-      country: "Australia",
-      phone: "555-8765",
-      occupation: "Teacher",
-      status: "Active"
+    function newProblem() {
+        const types = ['sequence', 'series'];
+        const type = types[Math.floor(Math.random() * types.length)];
+        const a1 = Math.floor(Math.random() * 5) + 1; // 1 to 5
+        const r = [2, 3, 5][Math.floor(Math.random() * 3)]; // Easy common ratios
+        const n = Math.floor(Math.random() * 3) + 3; // 3 to 5
+        
+        const qElement = document.getElementById('question');
+        document.getElementById('feedback').innerText = '';
+        document.getElementById('user-answer').value = '';
+
+        if (type === 'sequence') {
+            currentAnswer = a1 * Math.pow(r, n - 1);
+            qElement.innerHTML = `Find the <strong>${n}th term</strong> (a<sub>${n}</sub>) of a sequence where <strong>a<sub>1</sub> = ${a1}</strong> and <strong>r = ${r}</strong>.`;
+        } else {
+            currentAnswer = a1 * (1 - Math.pow(r, n)) / (1 - r);
+            qElement.innerHTML = `Find the <strong>sum</strong> (S<sub>${n}</sub>) of the first <strong>${n} terms</strong> where <strong>a<sub>1</sub> = ${a1}</strong> and <strong>r = ${r}</strong>.`;
+        }
     }
-  ];
 
-  // Define the order of columns based on object keys
-  const columns = ["name", "age", "email", "city", "country", "phone", "occupation", "status"];
+    function checkAnswer() {
+        const userIn = parseInt(document.getElementById('user-answer').value);
+        const feedback = document.getElementById('feedback');
+        attempts++;
+        
+        if (userIn === currentAnswer) {
+            score++;
+            feedback.innerText = "✨ Correct! Ready for the next one?";
+            feedback.className = "correct";
+            setTimeout(newProblem, 1500);
+        } else {
+            feedback.innerText = `❌ Not quite! The answer was ${currentAnswer}. Try the next one!`;
+            feedback.className = "wrong";
+            setTimeout(newProblem, 2500);
+        }
+        
+        document.getElementById('score').innerText = score;
+        document.getElementById('attempts').innerText = attempts;
+    }
 
-  // Loop through each object (row)
-  data.forEach(item => {
-    const newRow = table.insertRow(-1); // Append at end
-
-    // Loop through each column key
-    columns.forEach(col => {
-      const cell = newRow.insertCell(-1);
-      cell.textContent = item[col] ?? ""; // Use empty string if property is missing
-    });
-  });
-}
+    // Initialize first problem
+    newProblem();
 </script>
 
 </body>

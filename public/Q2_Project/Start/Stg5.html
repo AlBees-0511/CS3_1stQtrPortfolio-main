@@ -1,89 +1,76 @@
 <!DOCTYPE html>
-    <html>
-      <head>
+<html>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      </head>
-    <header>
-        <h1>Flip a lever:</h1>
-        <link rel="stylesheet" href="Dungeon.css">
-    </header>
-    <body>
-        <div class="container">
+    <title>Dungeon Levers</title>
+    <link rel="stylesheet" href="Dungeon.css">
+    <link rel="stylesheet" href="costume.css">
+    <link rel="icon" type="image/png" href="book.png?v=101">
+    <style>
+        body {
+            background-color: #fdf5e6;
+            color: #4a3728;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+        .container {
+            background: #fff9f0;
+            padding: 40px;
+            border: 1px solid #d2b48c;
+            border-radius: 15px 50px 30px 5px/50px 30px 5px 15px;
+            display: flex;
+            gap: 30px;
+        }
+        .base { width: 40px; height: 60px; background: #4a3728; position: relative; cursor: pointer; }
+        .handle { width: 10px; height: 50px; background: #8b4513; position: absolute; left: 15px; bottom: 30px; transform-origin: bottom center; transition: transform 0.4s; }
+        .lever-on .handle { transform: rotate(180deg) translateY(-20px); background: #000A26; }
+        .hay { background: #4a3728; color: #fdf5e6; border: none; padding: 10px 25px; cursor: pointer; margin: 10px; }
+    </style>
+</head>
+<body>
+    <span style="font-size:30px;cursor:pointer;position:absolute;top:20px;left:20px;" onclick="openNav()">☰</span>
 
-  <div class="lever-box">
-    <img id="lever1" src="lever_closed.webp" width="100">
-    <br>
-    <button class="wow" onclick="toggleLever('lever1', 1)">Toggle</button>
-  </div>
-  <div class="lever-box">
-    <img id="lever2" src="lever_closed.webp" width="100">
-    <br>
-    <button class="wow" onclick="toggleLever('lever2', 2)">Toggle</button>
-  </div>
-  <div class="lever-box">
-    <img id="lever3" src="lever_closed.webp" width="100">
-    <br>
-    <button class="wow" onclick="toggleLever('lever3', 3)">Toggle</button>
-  </div>
-  <div class="lever-box">
-    <img id="lever4" src="lever_closed.webp" width="100">
-    <br>
-    <button class="wow" onclick="toggleLever('lever4', 4)">Toggle</button>
-  </div>
-        <button class="hay" type="button" onclick="check()">Submit</button>
-       <button class="hay" type="button" onclick="Getout()">Go Back?</button>
-       <br>
-       <button class="hay" type="button" onclick="GoHome()">Go back to Main Menu?</button>
-       <div id="popup" class="popup hidden">
-  <div class="popup-box">
-    <p id="popupText"></p>
-    <button class="hay" onclick="closePopup()">Continue</button>
-  </div>
-</div>
-<div id="notePopup" class="popup hidden">
-  <div class="note-box">
-    <p id="noteText"></p>
-    <button class="hay" onclick="closeNote()">Take Note</button>
-  </div>
-</div>
-  <div id="timer" style="font-size:2em; font-family:monospace;">00:00.000</div>
-    </body>
-    <footer>
+    <h1>Dungeon Levers</h1>
 
-    </footer>
-    </html>
+    <div class="container">
+        <div id="lev1" class="base" onclick="toggle(1)"><div class="handle"></div></div>
+        <div id="lev2" class="base" onclick="toggle(2)"><div class="handle"></div></div>
+        <div id="lev3" class="base" onclick="toggle(3)"><div class="handle"></div></div>
+        <div id="lev4" class="base" onclick="toggle(4)"><div class="handle"></div></div>
+    </div>
 
+    <button class="hay" onclick="check()">Submit Sequence</button>
+
+    <div id="woah" class="ah">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <a href="mainPROJECT.html">Home</a>
+        <a href="Gameitout.html">Game One</a>
+        <a href="Stg5.html">Game Three</a>
+        <a href="RecLead.html">Leaderboard</a>
+    </div>
+
+    <script src="start.js"></script>
     <script>
-        function toggleLever(leverId, leverNumber) {
-            const lever = document.getElementById(leverId);
-
-            if (lever.src.includes("lever_closed.webp")) {
-                lever.src = "lever_open.webp";
-                window["lev" + leverNumber] = true;
+        let states = { 1: false, 2: false, 3: false, 4: false };
+        function toggle(num) {
+            states[num] = !states[num];
+            document.getElementById('lev' + num).classList.toggle('lever-on');
+        }
+        function check() {
+            // Sequence: I and III are ON, II and IV are OFF
+            if (states[1] && !states[2] && states[3] && !states[4]) {
+                localStorage.setItem("game2Complete", "true");
+                alert("Hex code.");
+                alert("IV I VII II IX")
+                window.location.href = "mainPROJECT.html";
             } else {
-                lever.src = "lever_closed.webp";
-                window["lev" + leverNumber] = false;
+                alert("Nothing happens.");
             }
-        }
-    function check() {
-            if (
-                lev1 === true &&
-                lev3 === true &&
-                lev2 === false &&
-                lev4 === false
-            ) {
-                alert("A wall suddenly opens, revealing a passageway ahead.");
-                window.location.href = "Stg6.html";
-            }
-}
-        function Getout()
-        {
-            window.location.href = "Stg3.html"
-        }
-        function GoHome()
-        {
-            window.location.href = "../Start/mainPROJECT.html"
         }
     </script>
-    <script src="time.js"></script>
+</body>
+</html>

@@ -5,10 +5,6 @@
     text-align: center;
 }
 
-header {
-    background-color: lightblue;
-}
-
 p {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
@@ -76,3 +72,36 @@ p {
         column-span: all; /* Headings span across both columns */
         text-align: center;
     }
+
+    /* The side navigation menu */
+.ah {
+    height: 100%;
+    width: 0; /* Initially hidden */
+    position: fixed;
+    z-index: 12000; /* Above everything else */
+    top: 0;
+    left: 0;
+    background-color: #4a3728;
+    overflow-x: hidden;
+    transition: 0.5s; /* Smooth slide effect */
+    padding-top: 60px;
+}
+
+/* Links inside the menu */
+.ah a {
+    padding: 8px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 25px;
+    color: #fdf5e6;
+    display: block;
+    transition: 0.3s;
+}
+
+/* Close button */
+.ah .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+}

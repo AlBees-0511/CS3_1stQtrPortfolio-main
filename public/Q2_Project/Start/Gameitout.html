@@ -3,65 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keypad</title>
     <link rel="stylesheet" href="costume.css">
+    <link rel="icon" type="image/png" href="book.png?v=101">
+    <style>
+        body {
+            background-color: #fdf5e6;
+            color: #4a3728;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            grid-gap: 15px;
+            background: #fff9f0;
+            padding: 25px;
+            border: 1px solid #d2b48c;
+            border-radius: 15px 50px 30px 5px/50px 30px 5px 15px;
+            box-shadow: 8px 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .keypad button {
+            padding: 20px;
+            font-size: 20px;
+            border: 1px solid #4a3728;
+            background-color: #fdf5e6;
+            color: #4a3728;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+
+        /* The Glitch/Hint Logic */
+        .hint-btn:active {
+            background-color: #410000 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 10px #410000;
+        }
+
+        .keypad button:active {
+            background-color: #d2b48c;
+        }
+    </style>
 </head>
-<style>
-    p {
-        text-align: center;
-        font-family: 'Courier New', Courier, monospace;
-        font-size: large;
-    }
-    .keypad {
-        display: grid;
-        grid-template-columns: repeat(3, 80px);
-        grid-gap: 10px;
-    }
-
-    .keypad button {
-        padding: 15px;
-        font-size: 18px;
-        border: none;
-        background-color: #6c6c6c;
-        color: white;
-        border-radius: 5px;
-        cursor: pointer;
-        transition: background-color 0.2s;
-        text-align: center;
-    }
-
-    .keypad button:hover {
-        background-color: #4d4d4d;
-    }
-
-    body {
-        font-family: Arial, sans-serif;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        background-color: #f4f4f4;
-    }
-</style>
 <body>
-    <div class="keypad">
-    <button onclick="numPad(this)">1</button> <button onclick="numPad(this)">2</button> <button onclick="numPad(this)">3</button>
-    <button onclick="numPad(this)">4</button> <button onclick="numPad(this)">5</button> <button onclick="numPad(this)">6</button>
-    <button onclick="numPad(this)">7</button> <button onclick="numPad(this)">8</button> <button onclick="numPad(this)">9</button>
-    <button onclick="rid()">X</button>        <button onclick="numPad(this)">0</button> <button onclick="leave()">Back</button>
-    </div>
-    <script>
-        let code = ""
-        function numPad(button) {
-            code += button.innerText
-            if (code == "041726") {
-                win();
-            }
+    <span style="font-size:30px;cursor:pointer;position:absolute;top:20px;left:20px;" onclick="openNav()">☰</span>
 
+    <div class="keypad">
+        <button class="hint-btn" onclick="getNums(1)">1</button> <button class="hint-btn" onclick="getNums(2)">2</button> <button class="hint-btn" onclick="getNums(3)">3</button>
+        <button class="hint-btn" onclick="getNums(4)">4</button> <button class="hint-btn" onclick="getNums(5)">5</button> <button class="hint-btn" onclick="getNums(6)">6</button>
+        <button class="hint-btn" onclick="getNums(7)">7</button> <button class="hint-btn" onclick="getNums(8)">8</button> <button class="hint-btn" onclick="getNums(9)">9</button>
+        <button onclick="win()">/</button>        <button class="hint-btn" onclick="getNums(0)">0</button> <button onclick="leave()">Back</button>
+    </div>
+
+    <div id="woah" class="ah">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <a href="mainPROJECT.html">Home</a>
+        <a href="Gameitout.html">Game 1</a>
+        <a href="Stg5.html">Game 2</a>
+        <a href="AboutME.html">About Us</a>
+        <a href="RecLead.html">Leaderboard</a>
+    </div>
+
+    <script src="start.js"></script>
+    <script>
+        var code = "";
+        function getNums(nums) {
+            code += nums;
         }
-        
+        function leave() { window.location.href = "mainPROJECT.html"; }
         function win() {
-            alert("You win!")
+            if (code == 41729)
+        {
+            alert("...")
+            alert("it's the same paper from last time, but roman numerals...")
+            code = ""
         }
+        else {
+            alert("...")
+            code = ""
+        }
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            if (localStorage.getItem("isLoggedIn") !== "true") { window.location.href = "mainPROJECT.html"; }
+        });
     </script>
 </body>
 </html>
